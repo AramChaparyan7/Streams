@@ -19,8 +19,8 @@ int main() {
     database db;
     std::string line;
     while(getline(in, line)) {
-        if(line == "\n") { continue; }
-        if(line[0] == '[') {
+        if(line.empty()) { continue; }
+        if(line[0] == '[' && line[line.size() - 1] == ']') {
             line.erase(0, 1);
             std::string key;
             std::stringstream ss(line);
@@ -28,7 +28,7 @@ int main() {
             key.erase(key.size() - 1, 1);
             std::unordered_map<std::string, std::string> m;
             while(getline(in ,line)) {
-                if(line == "\n") { break;}
+                if(line.empty()) { break;}
                 std::stringstream s(line);
                 std::string k;
                 std::string val;
@@ -42,6 +42,5 @@ int main() {
     std::cout << db.get("Database", "port") << std::endl;
     std::cout << db.get("Database", "host") << std::endl;
     std::cout << db.get("Logging", "level") << std::endl;
-    std::cout << db.get("Logging", "value") << std::endl;
     return 0;
 }
